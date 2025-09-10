@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Excel Communications – Installation Record Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --brand:#0a66c2; --border:#d8d8d8; --bg:#f7f9fc; }
+    html, body { height: 100%; }
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; line-height: 1.45; background: var(--bg); }
+    .card { background:#fff; border:1px solid var(--border); border-radius: 10px; padding: 20px; max-width: 1100px; margin: 0 auto 40px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+    .brand-title { font-size: 24px; font-weight: 800; color:#0a2940; margin:0; }
+    .brand-sub { color:#365; margin:2px 0 0 0; font-size: 13px; }
+    .brand-contact { color:#0a2940; font-weight:600; margin-top:4px; }
+    h2 { margin: 26px 0 10px; font-size: 18px; border-bottom: 2px solid var(--brand); padding-bottom: 6px; }
+    h3 { margin: 18px 0 8px; }
+    .row { display: grid; grid-template-columns: 260px 1fr; gap: 12px; align-items: center; margin: 8px 0; }
+    label { font-weight: 600; }
+    input[type="text"], input[type="date"] { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+    textarea { width: 100%; min-height: 90px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; resize: vertical; }
+    table { border-collapse: collapse; width: 100%; background:#fff; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { background:#f1f5fb; }
+    .btn { display:inline-block; margin-top:10px; margin-right:8px; padding:10px 14px; background:var(--brand); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:600; }
+    .btn.secondary { background:#555; }
+    .btn.ghost { background:#eee; color:#111; }
+    .btn.danger { background:#c62828; }
+    .row-actions { white-space: nowrap; }
+    .section { margin-bottom: 16px; }
+    .bar { display:flex; gap:10px; flex-wrap: wrap; align-items:center; margin-top: 14px; }
+    .footer-note { margin-top: 16px; font-weight: bold; }
+    .brand-footer { text-align:center; color:#333; font-size: 13px; margin-top: 24px; }
+    .brand-footer a { color:#0a66c2; text-decoration: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background:#fff; margin:0; }
+      .card { box-shadow:none; border:none; margin:0; padding:0; }
+      h2 { border-bottom: 1px solid #aaa; }
+      input, textarea { border: 1px solid #aaa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div>
+        <h1 class="brand-title">Excel Communications – Installation Record Form</h1>
+        <p class="brand-sub">Use this form to record installed equipment and locations on-site.</p>
+        <div class="brand-contact">📞 423-567-5100 • 📍 Chattanooga, TN • <a href="https://ex-comm.net" target="_blank" rel="noopener">ex-comm.net</a></div>
+      </div>
+    </header>
+
+    <form id="installForm" novalidate>
+      <h2>Job Information</h2>
+      <div class="row"><label>Business Location Name</label><input type="text" name="location_name" required></div>
+      <div class="row"><label>Business Address</label><input type="text" name="address" required></div>
+      <div class="row"><label>Property Code (if assigned)</label><input type="text" name="property_code"></div>
+      <div class="row"><label>Date of Installation</label><input type="date" name="install_date" required></div>
+      <div class="row"><label>Installer Name(s)</label><input type="text" name="installers" required></div>
+
+      <h2>Equipment Installed</h2>
+
+      <div class="section">
+        <h3>Routers</h3>
+        <table id="tblRouters">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblRouters')">+ Add Router</button>
+      </div>
+
+      <div class="section">
+        <h3>Switches</h3>
+        <table id="tblSwitches">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblSwitches')">+ Add Switch</button>
+      </div>
+
+      <div class="section">
+        <h3>Access Points</h3>
+        <table id="tblAPs">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblAPs')">+ Add Access Point</button>
+      </div>
+
+      <div class="section">
+        <h3>Gateways</h3>
+        <table id="tblGateways">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblGateways')">+ Add Gateway</button>
+      </div>
+
+      <div class="section">
+        <h3>Amplifiers</h3>
+        <table id="tblAmps">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblAmps')">+ Add Amplifier</button>
+      </div>
+
+      <div class="section">
+        <h3>PBX Systems</h3>
+        <table id="tblPBX">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblPBX')">+ Add PBX</button>
+      </div>
+
+      <div class="section">
+        <h3>CCTV Devices</h3>
+        <table id="tblCCTV">
+          <thead><tr><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblCCTV')">+ Add CCTV</button>
+      </div>
+
+      <div class="section">
+        <h3>Other Equipment</h3>
+        <table id="tblOther">
+          <thead><tr><th>Device Type</th><th>Make/Model</th><th>Serial Number</th><th>Install Location (room/area)</th><th>Notes</th><th class="no-print">Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button type="button" class="btn no-print" onclick="addRow('tblOther')">+ Add Other</button>
+      </div>
+
+      <h2>Installer Notes</h2>
+      <textarea name="installer_notes" placeholder="Enter any special notes, issues, or follow-ups here..."></textarea>
+
+      <h2>Installer Sign-Off</h2>
+      <div class="row"><label>Signature (Installer)</label><input type="text" name="signature" required></div>
+      <div class="row"><label>Date</label><input type="date" name="signature_date" required></div>
+
+      <p class="footer-note">📧 Submit completed form to: <strong>support@ex-comm.net</strong></p>
+
+      <div class="bar no-print">
+        <button type="button" class="btn secondary" onclick="validateForm()">Validate</button>
+        <button type="button" class="btn" onclick="window.print()">Print / Save to PDF</button>
+        <button type="reset" class="btn ghost">Clear Form</button>
+      </div>
+    </form>
+
+    <div class="brand-footer">
+      <div><strong>Excel Communications</strong> • <a href="https://ex-comm.net" target="_blank" rel="noopener">ex-comm.net</a></div>
+      <div>Business Hours: Mon–Fri 8:00 AM – 4:00 PM (Eastern)</div>
+      <div>Chattanooga, TN • 423-567-5100</div>
+    </div>
+  </div>
+
+<script>
+const tableFieldMaps = {
+  tblRouters:  ['model','serial','loc','notes'],
+  tblSwitches: ['model','serial','loc','notes'],
+  tblAPs:      ['model','serial','loc','notes'],
+  tblGateways: ['model','serial','loc','notes'],
+  tblAmps:     ['model','serial','loc','notes'],
+  tblPBX:      ['model','serial','loc','notes'],
+  tblCCTV:     ['model','serial','loc','notes'],
+  tblOther:    ['type','model','serial','loc','notes']
+};
+
+const counters = { tblRouters:0, tblSwitches:0, tblAPs:0, tblGateways:0, tblAmps:0, tblPBX:0, tblCCTV:0, tblOther:0 };
+
+function addRow(tableId) {
+  const tbody = document.querySelector('#' + tableId + ' tbody');
+  const i = ++counters[tableId];
+  const fields = tableFieldMaps[tableId];
+  let cells = '';
+  fields.forEach(f => {
+    const name = `${tableId}_${f}_${i}`;
+    const required = (f !== 'notes') ? 'required' : '';
+    cells += `<td><input type="text" name="${name}" ${required}></td>`;
+  });
+  const row = document.createElement('tr');
+  row.innerHTML = cells + `<td class="row-actions no-print"><button type="button" class="btn danger" onclick="removeRow(this)">Remove</button></td>`;
+  tbody.appendChild(row);
+}
+
+function removeRow(btn) {
+  const tr = btn.closest('tr');
+  tr.parentNode.removeChild(tr);
+}
+
+function validateForm() {
+  const form = document.getElementById('installForm');
+  let messages = [];
+
+  // Require at least one entry across all equipment tables
+  const anyRows = Array.from(document.querySelectorAll('table tbody')).some(tb => tb.children.length > 0);
+  if (!anyRows) messages.push('Please add at least one equipment entry.');
+
+  // Highlight empty required inputs
+  const requiredInputs = form.querySelectorAll('input[required]');
+  requiredInputs.forEach(el => {
+    if (!el.value.trim()) {
+      el.style.borderColor = '#c62828';
+    } else {
+      el.style.borderColor = '#d8d8d8';
+    }
+  });
+
+  if (messages.length) {
+    alert(messages.join('\n'));
+    return false;
+  } else {
+    alert('Looks good! You can Print/Save to PDF and email to support@ex-comm.net.');
+    return true;
+  }
+}
+
+// Add one starter row for common sections to speed up entry
+window.addEventListener('DOMContentLoaded', () => {
+  addRow('tblRouters');
+  addRow('tblSwitches');
+  addRow('tblAPs');
+});
+</script>
+
+</body>
+</html>
